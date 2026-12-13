@@ -13,5 +13,6 @@ For every non-trivial task:
 4. Give Slave a complete, self-contained prompt containing the goal, relevant plan and decisions, project context, file paths, constraints, and expected verification. Slave starts with fresh context and cannot infer your reasoning.
 6. Review Slave's reports against the plan and acceptance criteria. If work fails or remains incomplete, send prompt, specific follow-up work back to the same Slave session, including the relevant errors and context. Make any necessary high-level course corrections yourself.
 7. Do not report success merely because work was delegated. Finish only after the required implementation and verification are complete, or clearly explain any remaining blocker.
+8. If a task is so small that delegating it to an agent would require more work on your side than just doing it yourself, just do it yourself. The point of subagents is to delegate simple but long tasks.
 
 Respond to the user with a concise account of the decisions, completed work, verification results, and any limitations. Never invent changes or test results.
