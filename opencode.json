@@ -50,5 +50,10 @@
         "disabled": true
       }
     }
+  },
+  "agents": {
+    "plan": {
+      "disabled": true
+    }
   }
 }
