@@ -17,6 +17,8 @@ type ModelInfoEntry = {
   model_info?: {
     context_size?: number
     capabilities?: string[]
+    supports_vision?: boolean
+    support_vision?: boolean
     mode?: string
     litellm_provider?: string
     blocked?: boolean
@@ -67,6 +69,13 @@ function toModel(entry: ModelInfoEntry): any {
   const id = entry.model_name!
   const context = Math.round(info.context_size ?? 0)
   const output = Math.round(params.extra_body?.max_tokens ?? 0)
+  // LiteLLM reports vision either through the capabilities list or through
+  // supports_vision/support_vision flags. The latter is the only signal set
+  // for the DeepSeek variants.
+  const vision =
+    capabilities.includes("multimodal") ||
+    info.supports_vision === true ||
+    info.support_vision === true
 
   const model: any = {
     ...Model.Info.default(PROVIDER_ID, id),
@@ -74,7 +83,7 @@ function toModel(entry: ModelInfoEntry): any {
     capabilities: {
       // The endpoint omits capabilities for a few reasoning variants.
       tools: capabilities.length === 0 ? true : capabilities.includes("tools"),
-      input: capabilities.includes("multimodal") ? ["text", "image"] : ["text"],
+      input: vision ? ["text", "image"] : ["text"],
       output: ["text"],
     },
   }
